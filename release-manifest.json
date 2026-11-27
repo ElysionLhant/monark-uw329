@@ -1,0 +1,121 @@
+{
+  "created_utc": "2026-11-27T15:40:28.773997+00:00",
+  "package": "Monark-UW329 v1.0.0",
+  "author": "ElysionLhant",
+  "file_count": 22,
+  "total_bytes": 721125,
+  "contains_game_executable": false,
+  "contains_save_data_or_dump": false,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 120,
+      "sha256": "B14F406D4E6CB28023ABB54F9A26C6E45F52748E629BB5C4095F4178C957AE75"
+    },
+    {
+      "path": "bin/HighspeedDI.exe",
+      "bytes": 198656,
+      "sha256": "FBBAE25772142FC880F099385AC7D38519D17315EFFEE98875437EE21324BF52"
+    },
+    {
+      "path": "bin/Injector.exe",
+      "bytes": 169984,
+      "sha256": "9E503FE3E3A9BB409C1F0FBDAA308BA89829FB26E2CE1B4FE174C50F566BAB35"
+    },
+    {
+      "path": "bin/LoadTest.exe",
+      "bytes": 138240,
+      "sha256": "678DF434BAECC3348912ED9CB32B0EEE184995E65E1812482680CFC0EC578B9D"
+    },
+    {
+      "path": "bin/MonarkUW32.dll",
+      "bytes": 160768,
+      "sha256": "8A894994C7B26A61FCC4F05401550B89E531ABD2BD9B390EA5FF7D35E731CAE9"
+    },
+    {
+      "path": "build/build-highspeed-di.cmd",
+      "bytes": 325,
+      "sha256": "4098A76593CF42D8B872DF5D38A51164D1D0B94655245B12BE206CBD844F4CB5"
+    },
+    {
+      "path": "build/build.cmd",
+      "bytes": 492,
+      "sha256": "4379839625F4A9C20654CE17A4786740E5A61A42A8713C6104037E52AF76674C"
+    },
+    {
+      "path": "build/package_release.py",
+      "bytes": 2279,
+      "sha256": "F53F9A4DD1215AC1401118299560FA357CB6555CF1BD1FEE3D795035E834E7B5"
+    },
+    {
+      "path": "docs/TECHNICAL.md",
+      "bytes": 1651,
+      "sha256": "B639BE878046965FDA7277DD4EDDBC4E1E420457DAAEF78DBA5A0C7745162BE0"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 1106,
+      "sha256": "74E89E6E6740C7CD8A55059FD6D0637AB47B95ED5B54A83D6E682D5844044D90"
+    },
+    {
+      "path": "MonarkUW32.ini",
+      "bytes": 18,
+      "sha256": "C8F8CB915F26FDCAF226C201ECCDA07EC80765A66C8232D327BF2C5D84246447"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3274,
+      "sha256": "1057F532CFFA2A241D56129FDBF1C416317E88C4CD6A0F890CF159535030A8BF"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 12,
+      "sha256": "AA78ED29974F70DD7505841ECA566A82416BFBA172F8859B353D6F5506E1EE77"
+    },
+    {
+      "path": "scripts/animation_delta_ab.py",
+      "bytes": 6144,
+      "sha256": "ECD71CA9A99A275EF540B58BD3C497182A67665B1E73C1215678A318248FAEBF"
+    },
+    {
+      "path": "scripts/Apply-MonarkUW32.ps1",
+      "bytes": 2793,
+      "sha256": "CA6681BB92BA58F99DA3D7D2DA03C194E68072DA392FE40646CF412D5B4B2A1B"
+    },
+    {
+      "path": "scripts/chain_hook_ab.py",
+      "bytes": 3468,
+      "sha256": "833E63445DD692B25B865D82793C8C9815FA8FA8019F257571994C5B6A8E4FED"
+    },
+    {
+      "path": "scripts/movement_scale_ab.py",
+      "bytes": 5484,
+      "sha256": "018CE20F0D5375E782E940EAFA6494A87DC00A2CC04DDBD07B488B4915D762ED"
+    },
+    {
+      "path": "src/HighspeedDI.cpp",
+      "bytes": 6436,
+      "sha256": "D379938454C953C787B69E883FBD77D2B1DEF4611715F2BAA9DC234E6E88C5BC"
+    },
+    {
+      "path": "src/hooks.inc",
+      "bytes": 2999,
+      "sha256": "C15242846CF06E7C04BA974D397FDC67115EAC84E484AB25AF83D58A5C983B0A"
+    },
+    {
+      "path": "src/Injector.cpp",
+      "bytes": 3722,
+      "sha256": "9F0FA8C7E4E867EF5BDEB5FF31AE525238A9CB98CD4C140AECD7CECC9B95C465"
+    },
+    {
+      "path": "src/LoadTest.cpp",
+      "bytes": 522,
+      "sha256": "A351B22BEEBCC3C3380726B37E262A3FBDA8AE0E9C1B93CEDA37FCCEFA42668B"
+    },
+    {
+      "path": "src/MonarkUW32.cpp",
+      "bytes": 12632,
+      "sha256": "72B0E08AE1AD77A4366539279992B05BFB17CD7CD069DA4DBDF631545996A562"
+    }
+  ]
+}

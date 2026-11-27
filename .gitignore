@@ -1,0 +1,16 @@
+output/
+dumps/
+save-backup/
+runtime-*/
+*.log
+*.dmp
+*.zip
+.vs/
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.tmp
+__pycache__/
