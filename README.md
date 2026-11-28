@@ -1,5 +1,101 @@
 # MONARK — Native 32:9 + 120 FPS + Highspeed
 
+**English** | [中文说明](#中文说明)
+
+Author: ElysionLhant
+
+A runtime modification toolkit for the PC version of **MONARK**, designed for **7680×2160 (32:9)** displays. It expands the 3D scene horizontally with native 32:9 rendering while keeping the HUD, menus, and subtitles centered at 16:9. It also includes a 120 FPS target, animation timing compensation, and a toggleable Highspeed movement mode.
+
+**The toolkit does not modify the game EXE or replace any game files. Closing the game unloads it completely.**
+
+## Features
+
+- Native 32:9 camera and full-frame composition with a centered 16:9 UI.
+- 120 FPS update/render target with targeted timing compensations.
+- Timing fixes for hair chains, character animation, and movement to prevent extra speed-up.
+- `NORMAL_1X` for original movement speed and `HIGHSPEED_2X` for double movement speed.
+- **Press R1+L1 simultaneously to toggle.** Release both buttons before pressing them again to switch back. Supports DirectInput controllers, including DualSense.
+- `MonarkUW32.ini` saves the current mode: `MovementScale=0.5` or `1.0`.
+
+## Compatibility and limitations
+
+- Supports only the original `MONARK.exe` with this SHA-256:
+
+  `72A8D11AA372EFCA41BF92C4B90715B929A90FE345C7ED1B083B99F7209A5439`
+
+- **Do not use this toolkit with the statically patched v5 EXE, and do not inject it more than once.** Close the game before uninstalling or switching versions.
+- The camera uses a fixed 32:9 aspect ratio. Dynamic switching between arbitrary aspect ratios is not supported.
+- The 120 FPS target does not mean every subsystem has been validated. Combat, script waits, EventCamera, Effekseer, subtitle/audio synchronization, fixed-frame asset animations, mouse hit testing, and full-screen effects still require scene-by-scene validation.
+- Actual high-frame-rate output requires a 120 Hz or faster display mode and sufficient GPU headroom.
+
+## Usage
+
+### 1. Requirements
+
+- Windows x64.
+- An original MONARK installation.
+- Python 3.10 or later with `pymem`:
+
+```bat
+python -m pip install pymem
+```
+
+The native DLL, injector, and DirectInput switcher have no third-party runtime dependencies. Python is used only by three small runtime fix scripts.
+
+### 2. Apply
+
+Start the original game, then run the following command in the extracted directory:
+
+```bat
+powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
+```
+
+You can also pass the original EXE path while the game is not running:
+
+```bat
+powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
+```
+
+The script performs these steps in order: inject the DLL → fix hair chains → fix SceneModel animation timing → set original movement speed → start the DirectInput switcher.
+
+Logs:
+
+- `%TEMP%\MonarkUW32.log`
+- `output\highspeed-directinput.log`
+- `output\highspeed-controller.log` (only produced by the legacy XInput tool when used)
+
+### 3. Toggle and unload
+
+- The initial mode is `NORMAL_1X`.
+- Press R1+L1 together to enter `HIGHSPEED_2X`. Release both buttons, then press them together again to return to `NORMAL_1X`.
+- To change the default mode permanently, edit `MonarkUW32.ini` and restart the switcher.
+- **Close the game to unload everything.** No files need to be restored.
+
+## Build from source
+
+Building requires the Visual Studio 2022 Community x64 toolset. The default path is:
+
+`C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat`
+
+If your installation path differs, update the corresponding line in the scripts under `build\`.
+
+```bat
+build\build.cmd
+build\build-highspeed-di.cmd
+```
+
+Build outputs are written to `bin\`. Source code is in `src\`, and runtime scripts are in `scripts\`.
+
+## Scope and disclaimer
+
+This toolkit is intended for runtime research on the specific version identified above. It does not include the original MONARK EXE, game assets, save data, or memory dumps. Use it with a legally obtained copy of the game.
+
+See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and current validation limits.
+
+---
+
+# 中文说明
+
 作者：ElysionLhant
 
 一个运行时修改工具，面向 **7680×2160（32:9）** 的 MONARK PC 版。目标是 **3D 原生 32:9 横向扩视野，HUD／菜单／字幕保持 16:9 居中**，并提供 120 FPS 目标、动画时序补偿和可切换的 Highspeed 移动模式。
