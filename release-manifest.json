@@ -1,36 +1,46 @@
 {
-  "created_utc": "2026-11-27T15:40:28.773997+00:00",
-  "package": "Monark-UW329 v1.0.0",
+  "created_utc": "2026-11-29T10:06:52.210085+00:00",
+  "package": "Monark-UW329 v1.1.0",
   "author": "ElysionLhant",
-  "file_count": 22,
-  "total_bytes": 721125,
+  "file_count": 29,
+  "total_bytes": 1059559,
   "contains_game_executable": false,
   "contains_save_data_or_dump": false,
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 120,
-      "sha256": "B14F406D4E6CB28023ABB54F9A26C6E45F52748E629BB5C4095F4178C957AE75"
+      "bytes": 132,
+      "sha256": "CE5EEAE5D0686C3048435F9B85D13C84F64A7624FB7BEA21A6DFD3E217B6026D"
+    },
+    {
+      "path": "bin/AutoloadTest.exe",
+      "bytes": 138752,
+      "sha256": "EF10EB58DB8F7DD5F29C8279A65FDD9D951880D41B15ED43DC55AFE8293C2516"
+    },
+    {
+      "path": "bin/dinput8.dll",
+      "bytes": 171520,
+      "sha256": "813BBAA03D862C103B8A60D5AC4AE04330A6A0E1266BD6883ECE83FE1F4E187F"
     },
     {
       "path": "bin/HighspeedDI.exe",
-      "bytes": 198656,
-      "sha256": "FBBAE25772142FC880F099385AC7D38519D17315EFFEE98875437EE21324BF52"
+      "bytes": 199680,
+      "sha256": "46EFDD48178649A60767EA10B48E440AB2AFD97F17B90EE3C3EB1D1F90081F42"
     },
     {
       "path": "bin/Injector.exe",
       "bytes": 169984,
-      "sha256": "9E503FE3E3A9BB409C1F0FBDAA308BA89829FB26E2CE1B4FE174C50F566BAB35"
+      "sha256": "C97F4850C48BBC4C4A5EF4925A76B3B60236BE4994817DE9FFFEC3CDBA97CA34"
     },
     {
       "path": "bin/LoadTest.exe",
       "bytes": 138240,
-      "sha256": "678DF434BAECC3348912ED9CB32B0EEE184995E65E1812482680CFC0EC578B9D"
+      "sha256": "3B2CD0A29B8439FB548504EFF34FFCED33B73CD2409ACC72C1EB7E51B7BB3D90"
     },
     {
       "path": "bin/MonarkUW32.dll",
       "bytes": 160768,
-      "sha256": "8A894994C7B26A61FCC4F05401550B89E531ABD2BD9B390EA5FF7D35E731CAE9"
+      "sha256": "2A77760738691DABF0F3B8B1CFCB380BBC65E58D290667D24E53026CA305318A"
     },
     {
       "path": "build/build-highspeed-di.cmd",
@@ -39,23 +49,23 @@
     },
     {
       "path": "build/build.cmd",
-      "bytes": 492,
-      "sha256": "4379839625F4A9C20654CE17A4786740E5A61A42A8713C6104037E52AF76674C"
+      "bytes": 853,
+      "sha256": "E333CB62BDA8BCCAF18DC26C2411225EC155C81566E888956F84E2C0C5517B1F"
     },
     {
       "path": "build/package_release.py",
-      "bytes": 2279,
-      "sha256": "F53F9A4DD1215AC1401118299560FA357CB6555CF1BD1FEE3D795035E834E7B5"
+      "bytes": 2305,
+      "sha256": "D43F8C23B82A9D863723E32629DB532A4CA249BD8685443619029E9C495EBF4C"
     },
     {
       "path": "docs/TECHNICAL.md",
-      "bytes": 1651,
-      "sha256": "B639BE878046965FDA7277DD4EDDBC4E1E420457DAAEF78DBA5A0C7745162BE0"
+      "bytes": 2618,
+      "sha256": "433E3AEBF5DEBEF9C2CC27FCA6EC579D778BCE404C074231DB744D232F3FDF65"
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 1106,
-      "sha256": "74E89E6E6740C7CD8A55059FD6D0637AB47B95ED5B54A83D6E682D5844044D90"
+      "bytes": 1600,
+      "sha256": "2EE8A9B6E1D0EF143B6B1814CD7A8855BCA2DEE474A86D48E0347A4985C59F2C"
     },
     {
       "path": "MonarkUW32.ini",
@@ -64,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3274,
-      "sha256": "1057F532CFFA2A241D56129FDBF1C416317E88C4CD6A0F890CF159535030A8BF"
+      "bytes": 9641,
+      "sha256": "9F2FA50D4CA3FC269AE29085F4C91BC0C3A7219F2A4AAA584A4D924D26D3B539"
     },
     {
       "path": "requirements.txt",
@@ -79,8 +89,8 @@
     },
     {
       "path": "scripts/Apply-MonarkUW32.ps1",
-      "bytes": 2793,
-      "sha256": "CA6681BB92BA58F99DA3D7D2DA03C194E68072DA392FE40646CF412D5B4B2A1B"
+      "bytes": 3260,
+      "sha256": "36D5DBE37DD6925FC2723CD83DC0F1FC58E7567835937310626E4709129F0D5D"
     },
     {
       "path": "scripts/chain_hook_ab.py",
@@ -88,14 +98,39 @@
       "sha256": "833E63445DD692B25B865D82793C8C9815FA8FA8019F257571994C5B6A8E4FED"
     },
     {
+      "path": "scripts/Install-MonarkUW32.ps1",
+      "bytes": 4220,
+      "sha256": "36C054F085DF4596F49D7FF70A8639CBCF5380BD500D37A674F01D136CED692D"
+    },
+    {
       "path": "scripts/movement_scale_ab.py",
       "bytes": 5484,
       "sha256": "018CE20F0D5375E782E940EAFA6494A87DC00A2CC04DDBD07B488B4915D762ED"
     },
     {
+      "path": "scripts/tick_scale_watch.py",
+      "bytes": 4720,
+      "sha256": "0A5DC3005A198AA2D0322C123B1357DD7130054820932F032C1F07E3865D3C81"
+    },
+    {
+      "path": "src/AutoloadDInput8.cpp",
+      "bytes": 7192,
+      "sha256": "C4307AE34DAECD3B61CBC9C49372F61AFC519F7AAEB515D59CCB94ADE555126E"
+    },
+    {
+      "path": "src/AutoloadDInput8.def",
+      "bytes": 47,
+      "sha256": "727913859C20C0FFBFE24E12369F917DC54A95D20E0AE6B6A15E0EF7E42F6C10"
+    },
+    {
+      "path": "src/AutoloadTest.cpp",
+      "bytes": 1501,
+      "sha256": "1C09D5B8B216BCB18B84579C9A39194324683D6E11CB5C7F3B9F1CB07AF9C97E"
+    },
+    {
       "path": "src/HighspeedDI.cpp",
-      "bytes": 6436,
-      "sha256": "D379938454C953C787B69E883FBD77D2B1DEF4611715F2BAA9DC234E6E88C5BC"
+      "bytes": 7200,
+      "sha256": "BC4CB01CE4FFDE87324BF83EB6D24FF868C5D4F429B181AC0F66EC4794E7B6FE"
     },
     {
       "path": "src/hooks.inc",

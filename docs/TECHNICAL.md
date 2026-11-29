@@ -12,15 +12,23 @@
 - 更新与可选绘制目标设为 120，同时更新当前 tick 目标。
 - 已有补偿覆盖存档计时、战斗插值、SchEventMgr、EventCamera、脚本阈值、链条时间、默认淡变和 Effekseer。
 - `chain_hook_ab.py` 恢复原始链条除法，去掉额外 `addss` 翻倍。
-- `animation_delta_ab.py` 在 `SceneModel` 入口将动画输入 delta 减半。
-- `movement_scale_ab.py` 只缩放世界坐标写入前的 X/Y/Z 位移增量，不跳过输入或动画更新。
+- `animation_delta_ab.py` 在 `SceneModel` 入口安装动画 delta 缩放，cave 浮点位于 `animation_cave+0x15`。
+- `movement_scale_ab.py` 只缩放世界坐标写入前的 X/Y/Z 位移增量，不跳过输入或动画更新；浮点位于 `movement_cave+0x41`。
+- `tick_scale_watch.py` 每 50 ms 读取 `tick_object+0x16C`。tick 为 120 时动画系数为 `0.5`，普通移动为 `0.5`；tick 为 60 时两者为 `1.0`。Highspeed 普通／加速选择跟随 INI，在 60 tick 下两倍移速为 `2.0`。
+- 监视器只调整两个浮点，不新增战斗状态或剧情状态指令 hook；场景切换导致 tick 变化时自动跟随。
 
 ## Highspeed
 
-- `0.5` 对应原版移动速度，`1.0` 对应两倍速度。
+- INI 的 `MovementScale=0.5` 选择原版移动速度，`1.0` 选择两倍速度；实际写入值由 tick 监视器换算。
 - `HighspeedDI.exe` 通过 DirectInput 读取所有已连接控制器，L1/R1 对应按钮索引 4/5。
-- 同时按下切换一次，必须松开后才能再次切换。
+- 同时按下切换一次，必须松开后才能再次切换；手柄未枚举时持续等待，游戏退出时自动停止。
 - 切换器写入 cave 中的浮点因子与 `MonarkUW32.ini`，不修改游戏文件。
+
+## Steam 自动加载
+
+- `dinput8.dll` 只导出游戏需要的 `DirectInput8Create`，并转交 System32 中的原始 DirectInput。
+- 代理只在 `MONARK.exe` 中工作，等待可见游戏窗口后调用 `MonarkUW32\scripts\Apply-MonarkUW32.ps1`。
+- 安装器新增代理和 `MonarkUW32\` 工具目录，不覆盖原 EXE；停用自动加载可移除代理，保留手动模式。
 
 ## 安全边界
 

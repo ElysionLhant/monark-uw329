@@ -3,13 +3,13 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$root = $PSScriptRoot
+$root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 New-Item -ItemType Directory -Path "$root\output" -Force | Out-Null
 $expectedHash = "72A8D11AA372EFCA41BF92C4B90715B929A90FE345C7ED1B083B99F7209A5439"
 $python = Get-Command python -ErrorAction SilentlyContinue
 if ($null -eq $python) { throw "Python is required. Install Python and run: python -m pip install pymem" }
-& $python.Source -I -c "import pymem" 2>$null
+& $python.Source -c "import pymem" 2>$null
 if ($LASTEXITCODE -ne 0) { throw "pymem is required. Run: python -m pip install pymem" }
 
 $process = Get-Process -Name MONARK -ErrorAction SilentlyContinue
@@ -34,12 +34,17 @@ if ($hash -ne $expectedHash) { throw "Unsupported MONARK.exe. Use the original u
 
 & "$root\bin\Injector.exe" "$root\bin\MonarkUW32.dll"
 if ($LASTEXITCODE -ne 0) { throw "Injector failed with exit code $LASTEXITCODE. See %TEMP%\\MonarkUW32.log" }
-& $python.Source -I "$root\scripts\chain_hook_ab.py" disable
+& $python.Source "$root\scripts\chain_hook_ab.py" disable
 if ($LASTEXITCODE -ne 0) { throw "chain_hook_ab.py failed" }
-& $python.Source -I "$root\scripts\animation_delta_ab.py" halve
+& $python.Source "$root\scripts\animation_delta_ab.py" halve
 if ($LASTEXITCODE -ne 0) { throw "animation_delta_ab.py failed" }
-& $python.Source -I "$root\scripts\movement_scale_ab.py" apply
+& $python.Source "$root\scripts\movement_scale_ab.py" apply
 if ($LASTEXITCODE -ne 0) { throw "movement_scale_ab.py failed" }
+
+$pythonw = Join-Path (Split-Path $python.Source -Parent) "pythonw.exe"
+if (-not (Test-Path -LiteralPath $pythonw)) { $pythonw = $python.Source }
+$tickWatch = Start-Process -FilePath $pythonw -ArgumentList @("`"$root\scripts\tick_scale_watch.py`"", $process.Id) -WorkingDirectory $root -WindowStyle Hidden -PassThru
+if ($tickWatch.WaitForExit(1500)) { throw "tick_scale_watch.py exited with code $($tickWatch.ExitCode). See output\tick-scale-watch.log" }
 
 $state = Get-Content -LiteralPath "$root\output\movement-scale-hook-state.json" -Raw | ConvertFrom-Json
 Start-Process -FilePath "$root\bin\HighspeedDI.exe" -ArgumentList @($state.pid, $state.cave, "`"$root\MonarkUW32.ini`"") -WorkingDirectory $root -WindowStyle Hidden
