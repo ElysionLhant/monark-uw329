@@ -11,8 +11,9 @@ A runtime modification toolkit for the PC version of **MONARK**, designed for **
 ## Features
 
 - Native 32:9 camera and full-frame composition with a centered 16:9 UI.
-- 120 FPS update/render target with targeted timing compensations.
-- Timing fixes for hair chains, character animation, and movement to prevent extra speed-up.
+- Automatic loading through Steam via a small `DINPUT8.dll` proxy.
+- 120 FPS update/render target with tick-aware timing compensation.
+- Timing fixes for hair chains, character animation, and movement. Animation delta and movement scale follow the live 60/120 tick instead of using fixed factors.
 - `NORMAL_1X` for original movement speed and `HIGHSPEED_2X` for double movement speed.
 - **Press R1+L1 simultaneously to toggle.** Release both buttons before pressing them again to switch back. Supports DirectInput controllers, including DualSense.
 - `MonarkUW32.ini` saves the current mode: `MovementScale=0.5` or `1.0`.
@@ -42,9 +43,21 @@ python -m pip install pymem
 
 The native DLL, injector, and DirectInput switcher have no third-party runtime dependencies. Python is used only by three small runtime fix scripts.
 
-### 2. Apply
+### 2. Install Steam autoload (recommended)
 
-Start the original game, then run the following command in the extracted directory:
+Close MONARK, then run the installer with the path to your original EXE:
+
+```bat
+powershell -ExecutionPolicy Bypass -File scripts\Install-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
+```
+
+The installer adds `dinput8.dll` beside the game EXE and places the runtime toolkit in `MonarkUW32\`. It refuses to overwrite different existing files and preserves an existing INI. Your original game files are not replaced.
+
+After installation, **launch MONARK normally through Steam**. The proxy waits for the game window and applies the toolkit automatically.
+
+### 3. Manual application (without Steam autoload)
+
+Use this mode only when the autoloader is not installed. Start the original game, then run the following command in the extracted directory:
 
 ```bat
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
@@ -56,15 +69,19 @@ You can also pass the original EXE path while the game is not running:
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-The script performs these steps in order: inject the DLL → fix hair chains → fix SceneModel animation timing → set original movement speed → start the DirectInput switcher.
+The script injects the DLL, fixes hair chains and SceneModel animation timing, installs movement scaling, starts the tick-aware watcher, and starts the DirectInput switcher.
 
 Logs:
 
 - `%TEMP%\MonarkUW32.log`
+- `%TEMP%\MonarkUW32-autoload.log`
+- `output\tick-scale-watch.log`
 - `output\highspeed-directinput.log`
 - `output\highspeed-controller.log` (only produced by the legacy XInput tool when used)
 
-### 3. Toggle and unload
+To disable Steam autoload, close the game and rename or remove the added `dinput8.dll`. The `MonarkUW32\` folder can remain for manual use.
+
+### 4. Toggle and unload
 
 - The initial mode is `NORMAL_1X`.
 - Press R1+L1 together to enter `HIGHSPEED_2X`. Release both buttons, then press them together again to return to `NORMAL_1X`.
@@ -105,8 +122,9 @@ See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and 
 ## 功能
 
 - 原生 32:9 相机与全幅合成，中央 16:9 UI。
-- 120 FPS 更新／绘制目标与现有定点时序补偿。
-- 链条、人物动画与移动时序修正，避免额外加速。
+- 通过小型 `DINPUT8.dll` 代理实现 Steam 启动自动加载。
+- 120 FPS 更新／绘制目标与随实际 tick 变化的时序补偿。
+- 链条、人物动画与移动时序修正；动画 delta 和移动系数跟随实时 60/120 tick，不再使用固定补偿。
 - `NORMAL_1X` 原版移动速度 / `HIGHSPEED_2X` 两倍移动速度。
 - **R1+L1 同时按下切换**，松开后再按切回；支持 DirectInput 手柄（包括 DualSense）。
 - `MonarkUW32.ini` 保存当前模式：`MovementScale=0.5` 或 `1.0`。
@@ -136,9 +154,21 @@ python -m pip install pymem
 
 原生 DLL、注入器和 DirectInput 切换器不依赖第三方运行库。Python 只用于三个小型运行时修复脚本。
 
-### 2. 应用
+### 2. 安装 Steam 自动加载（推荐）
 
-先启动原版游戏，然后在解压目录执行：
+先关闭 MONARK，再向安装器传入原始 EXE 路径：
+
+```bat
+powershell -ExecutionPolicy Bypass -File scripts\Install-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
+```
+
+安装器会在 EXE 旁新增 `dinput8.dll`，并把运行工具放进 `MonarkUW32\`。它拒绝覆盖不同的现有文件，已有 INI 会保留；原游戏文件不会被替换。
+
+安装后 **直接从 Steam 正常启动 MONARK**。代理会等待游戏窗口出现，然后自动应用整套补丁。
+
+### 3. 手动应用（不使用 Steam 自动加载）
+
+仅在未安装自动加载器时使用此模式。先启动原版游戏，然后在解压目录执行：
 
 ```bat
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
@@ -150,15 +180,19 @@ powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-脚本会按顺序：注入 DLL → 修复链条 → 修复 SceneModel → 设置原版移动速度 → 启动 DirectInput 切换器。
+脚本会注入 DLL、修复链条和 SceneModel 动画时序、安装移动补偿，再启动 tick 监视器和 DirectInput 切换器。
 
 日志：
 
 - `%TEMP%\MonarkUW32.log`
+- `%TEMP%\MonarkUW32-autoload.log`
+- `output\tick-scale-watch.log`
 - `output\highspeed-directinput.log`
 - `output\highspeed-controller.log`（旧 XInput 工具不需要时不生成）
 
-### 3. 切换与卸载
+需要停用 Steam 自动加载时，关闭游戏并重命名或移除新增的 `dinput8.dll`；`MonarkUW32\` 目录可以保留给手动模式。
+
+### 4. 切换与卸载
 
 - 初始为 `NORMAL_1X`。
 - R1+L1 第一次同时按下进入 `HIGHSPEED_2X`，松开后再按回到 `NORMAL_1X`。

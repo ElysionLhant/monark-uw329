@@ -12,5 +12,7 @@ Release/
 *.obj
 *.pdb
 *.ilk
+*.exp
+*.lib
 *.tmp
 __pycache__/

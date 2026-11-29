@@ -39,9 +39,11 @@ int wmain(int argc, wchar_t** argv) {
     DWORD pid = wcstoul(argv[1], nullptr, 0);
     uintptr_t factor = wcstoull(argv[2], nullptr, 0) + 0x41;
     const wchar_t* config = argc > 3 && !probe ? argv[3] : L"MonarkUW32.ini";
-    HANDLE process = probe ? nullptr : OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_QUERY_INFORMATION, FALSE, pid);
+    HANDLE process = probe ? nullptr : OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_QUERY_INFORMATION | SYNCHRONIZE, FALSE, pid);
     if (!probe && process == nullptr) {
-        fwprintf(stderr, L"OpenProcess failed: %lu\n", GetLastError());
+        DWORD error = GetLastError();
+        Log(L"OpenProcess failed for PID %lu: %lu", pid, error);
+        fwprintf(stderr, L"OpenProcess failed: %lu\n", error);
         return 3;
     }
 
@@ -49,6 +51,7 @@ int wmain(int argc, wchar_t** argv) {
     LPDIRECTINPUT8 input = nullptr;
     HRESULT hr = DirectInput8Create(GetModuleHandleW(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8W, reinterpret_cast<void**>(&input), nullptr);
     if (FAILED(hr)) {
+        Log(L"DirectInput8Create failed: 0x%08X", hr);
         fwprintf(stderr, L"DirectInput8Create failed: 0x%08X\n", hr);
         if (process) CloseHandle(process);
         CoUninitialize();
@@ -76,13 +79,29 @@ int wmain(int argc, wchar_t** argv) {
         }
         return DIENUM_CONTINUE;
     };
-    input->EnumDevices(DI8DEVCLASS_GAMECTRL, callback, &ctx, DIEDFL_ATTACHEDONLY);
-    if (ctx.list.empty()) {
-        fwprintf(stderr, L"No DirectInput controllers found.\n");
-        input->Release();
-        if (process) CloseHandle(process);
-        CoUninitialize();
-        return 5;
+    for (int attempt = 0; ctx.list.empty(); ++attempt) {
+        input->EnumDevices(DI8DEVCLASS_GAMECTRL, callback, &ctx, DIEDFL_ATTACHEDONLY);
+        if (!ctx.list.empty()) {
+            break;
+        }
+        if (!probe && WaitForSingleObject(process, 0) == WAIT_OBJECT_0) {
+            Log(L"MONARK_EXITED_BEFORE_CONTROLLER_READY");
+            input->Release();
+            CloseHandle(process);
+            CoUninitialize();
+            return 0;
+        }
+        if (attempt == 0) {
+            Log(L"Waiting for a DirectInput controller; retrying while MONARK is running.");
+        }
+        if (probe && attempt >= 59) {
+            Log(L"No DirectInput controller appeared within 30 seconds.");
+            fwprintf(stderr, L"No DirectInput controllers found.\n");
+            input->Release();
+            CoUninitialize();
+            return 5;
+        }
+        Sleep(500);
     }
 
     float scale = 0.5f;
