@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 $expectedExeHash = "72A8D11AA372EFCA41BF92C4B90715B929A90FE345C7ED1B083B99F7209A5439"
-$version = "1.1.0"
+$version = "1.1.1"
 if (-not (Test-Path -LiteralPath $MonarkPath -PathType Leaf)) {
     throw "MONARK.exe not found: $MonarkPath"
 }
@@ -29,6 +29,7 @@ $files = [ordered]@{
     "MonarkUW32\scripts\chain_hook_ab.py" = "scripts\chain_hook_ab.py"
     "MonarkUW32\scripts\animation_delta_ab.py" = "scripts\animation_delta_ab.py"
     "MonarkUW32\scripts\movement_scale_ab.py" = "scripts\movement_scale_ab.py"
+    "MonarkUW32\scripts\world_ui_projection_ab.py" = "scripts\world_ui_projection_ab.py"
     "MonarkUW32\scripts\tick_scale_watch.py" = "scripts\tick_scale_watch.py"
     "MonarkUW32\MonarkUW32.ini" = "MonarkUW32.ini"
     "MonarkUW32\requirements.txt" = "requirements.txt"

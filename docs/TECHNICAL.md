@@ -24,6 +24,13 @@
 - 同时按下切换一次，必须松开后才能再次切换；手柄未枚举时持续等待，游戏退出时自动停止。
 - 切换器写入 cave 中的浮点因子与 `MonarkUW32.ini`，不修改游戏文件。
 
+## 世界锚点 UI
+
+- `SchHUD3dIcon` 的 NPC 对话和搜寻图标共用 `FUN_14034F3F0 → FUN_1402CF4A0 → FUN_1402E7BC0` 完成世界到 2D 坐标转换。
+- 该转换仍按 1920×1080 输出，随后由中央 16:9 的 2D 正交矩阵放大。32:9 Hor+ 下，X 越偏离中心，误差越大。
+- `world_ui_projection_ab.py` 在 `RVA 0x2CF51A` 的返回路径修正 X 的横向分量，Y 与全零无效投影不变；中央 HUD、菜单和数字键盘不走这段世界投影。
+- 补丁保存原字节和 cave，可独立 restore，不修改游戏 EXE。
+
 ## Steam 自动加载
 
 - `dinput8.dll` 只导出游戏需要的 `DirectInput8Create`，并转交 System32 中的原始 DirectInput。
