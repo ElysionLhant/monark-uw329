@@ -1,9 +1,9 @@
 {
-  "created_utc": "2026-12-01T15:31:38.930957+00:00",
-  "package": "Monark-UW329 v1.1.1",
+  "created_utc": "2026-12-01T15:48:18.611362+00:00",
+  "package": "Monark-UW329 v1.1.2",
   "author": "ElysionLhant",
   "file_count": 30,
-  "total_bytes": 1067767,
+  "total_bytes": 1069581,
   "contains_game_executable": false,
   "contains_save_data_or_dump": false,
   "files": [
@@ -24,8 +24,8 @@
     },
     {
       "path": "bin/HighspeedDI.exe",
-      "bytes": 199680,
-      "sha256": "46EFDD48178649A60767EA10B48E440AB2AFD97F17B90EE3C3EB1D1F90081F42"
+      "bytes": 200192,
+      "sha256": "436E17166890A88DA6DFAC052D7D48BB8EFDC1DB95469C85902A9461ED76B3FE"
     },
     {
       "path": "bin/Injector.exe",
@@ -55,17 +55,17 @@
     {
       "path": "build/package_release.py",
       "bytes": 2366,
-      "sha256": "B9A478BB5D0EEC1854EDCB478C66703DD6D35A4EBC510BD9E4A298DCF2BF18CC"
+      "sha256": "0125C46F4171274FB3124D1AE60007371D6C9C2E72777F9AA8F3C70CC6F2C6C6"
     },
     {
       "path": "docs/TECHNICAL.md",
-      "bytes": 3227,
-      "sha256": "67F408F8AAE8C790461E1F047CEEC1BFE9F3083EF54C31B930A8A64BECA0078B"
+      "bytes": 3349,
+      "sha256": "7419DCB9CF51842FE1BEF8658861E69C47FB5C9AA86FF33065638FDB9AFA082D"
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 1763,
-      "sha256": "0BC1A8F5F62F8C22D3D676BE5CA25FFE8ED80995690DA19A5B87B95B24FDBD30"
+      "bytes": 1914,
+      "sha256": "50D997931EE7C44DB25D54D9E1C2693A05881260F42E43AF304672769A9DF932"
     },
     {
       "path": "MonarkUW32.ini",
@@ -74,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9864,
-      "sha256": "176FE0E7B2B948EC0366A69CEAC01182A176162E86DD164E1769EB9CE12CC7B1"
+      "bytes": 9990,
+      "sha256": "7D5A12F24146CB5A763A98B8EE769AAA28BC8F538E278FC7B5E33012EB661ED8"
     },
     {
       "path": "requirements.txt",
@@ -100,7 +100,7 @@
     {
       "path": "scripts/Install-MonarkUW32.ps1",
       "bytes": 4407,
-      "sha256": "11F4D84B08896E6AEB195948A60B3D8394FA8EF7A5C496194098B587A42B0558"
+      "sha256": "5E481458A104B49A00B889BAB9261F5CC31ABAB2466CD5E3565A431DF35A78D3"
     },
     {
       "path": "scripts/movement_scale_ab.py",
@@ -114,8 +114,8 @@
     },
     {
       "path": "scripts/world_ui_projection_ab.py",
-      "bytes": 6275,
-      "sha256": "5B78F9AA2A954879078445D16DB980869ADDA395D75B38EE8D9C75584239C6A2"
+      "bytes": 6411,
+      "sha256": "D5D89F259068F5ADB74E519A19BA382089CAEBF6E0390F184CF670D4C418EA23"
     },
     {
       "path": "src/AutoloadDInput8.cpp",
@@ -134,8 +134,8 @@
     },
     {
       "path": "src/HighspeedDI.cpp",
-      "bytes": 7382,
-      "sha256": "FFCA7C7196CF2C2CEDAE626A9888490BA8BE2A28135A83D95EAF93EEC59752F4"
+      "bytes": 8149,
+      "sha256": "F92198A24A17ED36E2FB4574AE85F06FC2BCED575E0E9BB912C6681F9DCD3696"
     },
     {
       "path": "src/hooks.inc",

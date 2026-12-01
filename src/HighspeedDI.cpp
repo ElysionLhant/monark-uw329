@@ -94,6 +94,23 @@ int wmain(int argc, wchar_t** argv) {
         if (attempt == 0) {
             Log(L"Waiting for a DirectInput controller; retrying while MONARK is running.");
         }
+        if (!probe && attempt >= 59) {
+            Log(L"Reinitializing DirectInput after 30 seconds without a controller.");
+            input->Release();
+            CoUninitialize();
+            CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+            input = nullptr;
+            hr = DirectInput8Create(GetModuleHandleW(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8W, reinterpret_cast<void**>(&input), nullptr);
+            if (FAILED(hr)) {
+                Log(L"DirectInput reinitialization failed: 0x%08X", hr);
+                if (process) CloseHandle(process);
+                CoUninitialize();
+                return 4;
+            }
+            ctx = Devices{};
+            ctx.input = input;
+            attempt = -1;
+        }
         if (probe && attempt >= 59) {
             Log(L"No DirectInput controller appeared within 30 seconds.");
             fwprintf(stderr, L"No DirectInput controllers found.\n");
