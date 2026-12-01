@@ -11,6 +11,7 @@ A runtime modification toolkit for the PC version of **MONARK**, designed for **
 ## Features
 
 - Native 32:9 camera and full-frame composition with a centered 16:9 UI.
+- World-anchored NPC and interaction icons stay aligned with their 3D targets at 32:9.
 - Automatic loading through Steam via a small `DINPUT8.dll` proxy.
 - 120 FPS update/render target with tick-aware timing compensation.
 - Timing fixes for hair chains, character animation, and movement. Animation delta and movement scale follow the live 60/120 tick instead of using fixed factors.
@@ -69,7 +70,7 @@ You can also pass the original EXE path while the game is not running:
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-The script injects the DLL, fixes hair chains and SceneModel animation timing, installs movement scaling, starts the tick-aware watcher, and starts the DirectInput switcher.
+The script injects the DLL, fixes hair chains and SceneModel animation timing, installs movement scaling and world-anchored UI correction, then starts the tick-aware watcher and DirectInput switcher.
 
 Logs:
 
@@ -122,6 +123,7 @@ See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and 
 ## 功能
 
 - 原生 32:9 相机与全幅合成，中央 16:9 UI。
+- NPC 对话、搜寻等世界锚点图标在 32:9 下与 3D 目标保持对齐。
 - 通过小型 `DINPUT8.dll` 代理实现 Steam 启动自动加载。
 - 120 FPS 更新／绘制目标与随实际 tick 变化的时序补偿。
 - 链条、人物动画与移动时序修正；动画 delta 和移动系数跟随实时 60/120 tick，不再使用固定补偿。
@@ -180,7 +182,7 @@ powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-脚本会注入 DLL、修复链条和 SceneModel 动画时序、安装移动补偿，再启动 tick 监视器和 DirectInput 切换器。
+脚本会注入 DLL、修复链条和 SceneModel 动画时序、安装移动补偿与世界锚点 UI 修正，再启动 tick 监视器和 DirectInput 切换器。
 
 日志：
 
