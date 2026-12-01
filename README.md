@@ -16,7 +16,7 @@ A runtime modification toolkit for the PC version of **MONARK**, designed for **
 - 120 FPS update/render target with tick-aware timing compensation.
 - Timing fixes for hair chains, character animation, and movement. Animation delta and movement scale follow the live 60/120 tick instead of using fixed factors.
 - `NORMAL_1X` for original movement speed and `HIGHSPEED_2X` for double movement speed.
-- **Press R1+L1 simultaneously to toggle.** Release both buttons before pressing them again to switch back. Supports DirectInput controllers, including DualSense.
+- **Press R1+L1 simultaneously to toggle.** Release both buttons before pressing them again to switch back. Supports DirectInput controllers, including DualSense, and automatically reinitializes the input backend if controller enumeration stalls.
 - `MonarkUW32.ini` saves the current mode: `MovementScale=0.5` or `1.0`.
 
 ## Compatibility and limitations
@@ -128,7 +128,7 @@ See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and 
 - 120 FPS 更新／绘制目标与随实际 tick 变化的时序补偿。
 - 链条、人物动画与移动时序修正；动画 delta 和移动系数跟随实时 60/120 tick，不再使用固定补偿。
 - `NORMAL_1X` 原版移动速度 / `HIGHSPEED_2X` 两倍移动速度。
-- **R1+L1 同时按下切换**，松开后再按切回；支持 DirectInput 手柄（包括 DualSense）。
+- **R1+L1 同时按下切换**，松开后再按切回；支持 DirectInput 手柄（包括 DualSense），枚举卡死时自动重建输入后端。
 - `MonarkUW32.ini` 保存当前模式：`MovementScale=0.5` 或 `1.0`。
 
 ## 重要兼容性

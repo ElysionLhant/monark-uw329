@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 $sourceRoot = Split-Path $PSScriptRoot -Parent
 $expectedExeHash = "72A8D11AA372EFCA41BF92C4B90715B929A90FE345C7ED1B083B99F7209A5439"
-$version = "1.1.1"
+$version = "1.1.2"
 if (-not (Test-Path -LiteralPath $MonarkPath -PathType Leaf)) {
     throw "MONARK.exe not found: $MonarkPath"
 }
