@@ -12,6 +12,7 @@ A runtime modification toolkit for the PC version of **MONARK**, designed for **
 
 - Native 32:9 camera and full-frame composition with a centered 16:9 UI.
 - World-anchored NPC and interaction icons stay aligned with their 3D targets at 32:9.
+- Battle-victory cutscene cameras use the correct 32:9 aspect while the Result UI remains centered at 16:9.
 - Automatic loading through Steam via a small `DINPUT8.dll` proxy.
 - 120 FPS update/render target with tick-aware timing compensation.
 - Timing fixes for hair chains, character animation, and movement. Animation delta and movement scale follow the live 60/120 tick instead of using fixed factors.
@@ -42,7 +43,7 @@ A runtime modification toolkit for the PC version of **MONARK**, designed for **
 python -m pip install pymem
 ```
 
-The native DLL, injector, and DirectInput switcher have no third-party runtime dependencies. Python is used only by three small runtime fix scripts.
+The native DLL, injector, and DirectInput switcher have no third-party runtime dependencies. Python is used only by the small runtime fix scripts.
 
 ### 2. Install Steam autoload (recommended)
 
@@ -70,7 +71,7 @@ You can also pass the original EXE path while the game is not running:
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-The script injects the DLL, fixes hair chains and SceneModel animation timing, installs movement scaling and world-anchored UI correction, then starts the tick-aware watcher and DirectInput switcher.
+The script injects the DLL, fixes hair chains and SceneModel animation timing, installs movement scaling, world-anchored UI correction, and battle-victory component-camera correction, then starts the tick-aware watcher and DirectInput switcher.
 
 Logs:
 
@@ -124,6 +125,7 @@ See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and 
 
 - 原生 32:9 相机与全幅合成，中央 16:9 UI。
 - NPC 对话、搜寻等世界锚点图标在 32:9 下与 3D 目标保持对齐。
+- 战斗胜利演出相机使用正确的 32:9 画幅，Result 结算 UI 仍保持中央 16:9。
 - 通过小型 `DINPUT8.dll` 代理实现 Steam 启动自动加载。
 - 120 FPS 更新／绘制目标与随实际 tick 变化的时序补偿。
 - 链条、人物动画与移动时序修正；动画 delta 和移动系数跟随实时 60/120 tick，不再使用固定补偿。
@@ -154,7 +156,7 @@ See `docs\TECHNICAL.md` and `docs\VALIDATION.md` for implementation details and 
 python -m pip install pymem
 ```
 
-原生 DLL、注入器和 DirectInput 切换器不依赖第三方运行库。Python 只用于三个小型运行时修复脚本。
+原生 DLL、注入器和 DirectInput 切换器不依赖第三方运行库。Python 只用于小型运行时修复脚本。
 
 ### 2. 安装 Steam 自动加载（推荐）
 
@@ -182,7 +184,7 @@ powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1
 powershell -ExecutionPolicy Bypass -File scripts\Apply-MonarkUW32.ps1 -MonarkPath "D:\Games\MONARK\MONARK.exe"
 ```
 
-脚本会注入 DLL、修复链条和 SceneModel 动画时序、安装移动补偿与世界锚点 UI 修正，再启动 tick 监视器和 DirectInput 切换器。
+脚本会注入 DLL、修复链条和 SceneModel 动画时序、安装移动补偿、世界锚点 UI 修正与战斗胜利 component Camera 修正，再启动 tick 监视器和 DirectInput 切换器。
 
 日志：
 

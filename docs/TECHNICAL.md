@@ -32,6 +32,12 @@
 - `world_ui_projection_ab.py` 在 `RVA 0x2CF51A` 的返回路径修正 X 的横向分量，Y 与全零无效投影不变；中央 HUD、菜单和数字键盘不走这段世界投影。
 - 补丁保存原字节和 cave，可独立 restore，不修改游戏 EXE。
 
+## 战斗胜利画面
+
+- `game_clear_player.lcprefab` 的 `lc::component::Camera` 在自动尺寸模式下沿用系统 16:9，不经过活动／全局简单 Camera 的 32:9 维护；Result／Rank／物品面板仍走普通 2D 绘制。
+- `component_camera_aspect_ab.py` 只修改 `RVA 0x42A5FE` 的 component Camera 自动尺寸分支：读取已维护的全局 32:9 aspect，并使用 `7680×2160` 作为自动画幅；手动尺寸分支、中央 UI 和 2D 正交矩阵不变。
+- 补丁为 33 字节原位置替换，不使用 cave；保存原字节和进程／基址信息，支持独立 status／apply／restore。
+
 ## Steam 自动加载
 
 - `dinput8.dll` 只导出游戏需要的 `DirectInput8Create`，并转交 System32 中的原始 DirectInput。
