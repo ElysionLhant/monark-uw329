@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / "Monark-UW329-v1.1.2.zip"
+OUT = ROOT.parent / "Monark-UW329-v1.1.3.zip"
 MANIFEST = ROOT / "release-manifest.json"
 
 
@@ -34,7 +34,7 @@ def main():
     records = [{"path": p.relative_to(ROOT).as_posix(), "bytes": p.stat().st_size, "sha256": sha256(p)} for p in files]
     manifest = {
         "created_utc": datetime.now(timezone.utc).isoformat(),
-        "package": "Monark-UW329 v1.1.2",
+        "package": "Monark-UW329 v1.1.3",
         "author": "ElysionLhant",
         "file_count": len(records),
         "total_bytes": sum(record["bytes"] for record in records),
@@ -53,7 +53,7 @@ def main():
             raise SystemExit(f"ZIP CRC failed: {bad}")
         entries = len(archive.infolist())
     result = {"zip": str(OUT), "bytes": OUT.stat().st_size, "entries": entries, "sha256": sha256(OUT), "crc_verified": True}
-    (ROOT.parent / "Monark-UW329-v1.1.2.zip.sha256").write_text(f"{result['sha256']}  {OUT.name}\n", encoding="utf-8")
+    (ROOT.parent / "Monark-UW329-v1.1.3.zip.sha256").write_text(f"{result['sha256']}  {OUT.name}\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

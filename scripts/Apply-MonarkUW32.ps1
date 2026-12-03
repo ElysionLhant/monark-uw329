@@ -42,6 +42,8 @@ if ($LASTEXITCODE -ne 0) { throw "animation_delta_ab.py failed" }
 if ($LASTEXITCODE -ne 0) { throw "movement_scale_ab.py failed" }
 & $python.Source "$root\scripts\world_ui_projection_ab.py" apply
 if ($LASTEXITCODE -ne 0) { throw "world_ui_projection_ab.py failed" }
+& $python.Source "$root\scripts\component_camera_aspect_ab.py" apply
+if ($LASTEXITCODE -ne 0) { throw "component_camera_aspect_ab.py failed" }
 
 $pythonw = Join-Path (Split-Path $python.Source -Parent) "pythonw.exe"
 if (-not (Test-Path -LiteralPath $pythonw)) { $pythonw = $python.Source }

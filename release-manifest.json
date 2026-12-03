@@ -1,9 +1,9 @@
 {
-  "created_utc": "2026-12-01T15:48:18.611362+00:00",
-  "package": "Monark-UW329 v1.1.2",
+  "created_utc": "2026-12-03T15:18:58.150520+00:00",
+  "package": "Monark-UW329 v1.1.3",
   "author": "ElysionLhant",
-  "file_count": 30,
-  "total_bytes": 1069581,
+  "file_count": 31,
+  "total_bytes": 1075991,
   "contains_game_executable": false,
   "contains_save_data_or_dump": false,
   "files": [
@@ -55,17 +55,17 @@
     {
       "path": "build/package_release.py",
       "bytes": 2366,
-      "sha256": "0125C46F4171274FB3124D1AE60007371D6C9C2E72777F9AA8F3C70CC6F2C6C6"
+      "sha256": "D6E0283C417A4F109117AF19A4B443EF82F5F824452267E27CF0F9F2490055B1"
     },
     {
       "path": "docs/TECHNICAL.md",
-      "bytes": 3349,
-      "sha256": "7419DCB9CF51842FE1BEF8658861E69C47FB5C9AA86FF33065638FDB9AFA082D"
+      "bytes": 3975,
+      "sha256": "E430ED31AAAAE2C52057975A8BA85D7ED6498045C720B58E00FA89727B3F4A1E"
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 1914,
-      "sha256": "50D997931EE7C44DB25D54D9E1C2693A05881260F42E43AF304672769A9DF932"
+      "bytes": 2394,
+      "sha256": "751F5D88E1696E3AE81B02F603596AE40BD0FE3F9574B84724278BFB55BC8FF9"
     },
     {
       "path": "MonarkUW32.ini",
@@ -74,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9990,
-      "sha256": "7D5A12F24146CB5A763A98B8EE769AAA28BC8F538E278FC7B5E33012EB661ED8"
+      "bytes": 10273,
+      "sha256": "4F25D44F7C5DF60C28084B76AE0231B3BB1F3EE85C90FD820F2088681C536623"
     },
     {
       "path": "requirements.txt",
@@ -89,8 +89,8 @@
     },
     {
       "path": "scripts/Apply-MonarkUW32.ps1",
-      "bytes": 3397,
-      "sha256": "4787367D2F78A8792457844CA5518F6858FC8934F83907D62D66024D8987A02B"
+      "bytes": 3542,
+      "sha256": "C7D888B20B525055BA0A313782CD2041D71BC111AE47674CC1C1FC58C9765969"
     },
     {
       "path": "scripts/chain_hook_ab.py",
@@ -98,9 +98,14 @@
       "sha256": "833E63445DD692B25B865D82793C8C9815FA8FA8019F257571994C5B6A8E4FED"
     },
     {
+      "path": "scripts/component_camera_aspect_ab.py",
+      "bytes": 4733,
+      "sha256": "A75C42BF730B94657DEFD41CAB688E59F05C3E4592F19CBD0D27BF18DAF3A628"
+    },
+    {
       "path": "scripts/Install-MonarkUW32.ps1",
-      "bytes": 4407,
-      "sha256": "5E481458A104B49A00B889BAB9261F5CC31ABAB2466CD5E3565A431DF35A78D3"
+      "bytes": 4550,
+      "sha256": "EC220EAB1278231340F4418A15E0385DFA07327A906F54688136CDD036B87B98"
     },
     {
       "path": "scripts/movement_scale_ab.py",
